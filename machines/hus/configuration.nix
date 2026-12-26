@@ -65,6 +65,10 @@
 			"dialout" # access serial ports for Arduino
 		];
 		shell = pkgs.fish;
+		packages = [
+			# Private repo: needs my GitHub SSH key, so rebuild with `nixos-rebuild switch --sudo`
+			(builtins.getFlake "git+ssh://git@github.com/getkey/actionable").packages.${pkgs.stdenv.hostPlatform.system}.default
+		];
 	};
 	programs.fish.enable = true;
 	home-manager.users.getkey = import /home/getkey/.config/nixpkgs/home.nix;
